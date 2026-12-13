@@ -30,7 +30,7 @@ Search, field filters, sort order, and current page are view state in `EmployeeL
 
 The listing page dispatches the initial GET when mounted and starts one 60-second interval. Its effect cleanup clears the interval and aborts the active request when the user leaves the page. The effect keeps at most one request active, and Redux Toolkit's thunk condition also guards against overlapping GET requests from other dispatch sites. The timestamp updates only after a successful response.
 
-## Approch for datasets containing 100,000+ records
+## Approach for datasets containing 100,000+ records
 
 For 100,000+ records, move search, filters, sorting, and pagination to server query parameters and request only one page at a time. Debounce user input, cancel stale requests, and use stable sort keys plus indexed filter fields. Keep page metadata and the current query in Redux, and virtualize rows if a page itself is large. Do not download the full dataset to the browser.
 
